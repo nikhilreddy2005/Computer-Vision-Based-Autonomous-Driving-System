@@ -1,5 +1,39 @@
 # Computer-Vision-Based-Autonomous-Driving-System-
 🚗 Computer Vision–Based Autonomous Driving System
+## Offline driving telemetry
+
+Nikhil (@nikhilreddy2005) maintains this repository and added the telemetry recorder, report and tests. Chaitanya (@chaitanya123456700) contributed the original Colab project and documentation.
+
+Run the included synthetic example with Python 3.9+ and no extra packages.
+
+```sh
+python telemetry.py example.csv
+python -m unittest test_telemetry
+```
+
+The JSON report lists state changes by frame, frame counts, mean absolute speed error and the largest steering change between consecutive samples. The example switches to FOLLOW at frame 1 and STOP at frame 2. One STOP frame still shows motion. This can happen during deceleration and does not by itself indicate a fault.
+
+### Record a simulation
+
+The repository contains a PDF export. To capture new data, upload `telemetry.py` to the working directory of a runnable copy of the Colab notebook. Wrap the final video loop in the recording context below. Keep the existing loop body and insert the log call just before incrementing `frame_count`. Each run overwrites the specified CSV.
+
+```python
+from telemetry import record
+
+with record("run.csv") as log:
+    # Place the existing video loop here, indented one level.
+    # Insert the following call inside that loop before frame_count += 1.
+    ...
+```
+
+Insert this line inside the loop at the same indentation as `frame_count += 1`.
+
+```python
+log(frame_count, state, target_speed_kph, current_speed_kph, steering_angle)
+```
+
+After the loop exits, run `!python telemetry.py run.csv` in Colab. Use increasing frame numbers and one sample per frame. Speed is simulated and the target is a planner command. These diagnostics do not validate real-world driving safety.
+
 📌 Project Overview
 
 This project presents a Computer Vision–Based Autonomous Driving System designed using a three-layer autonomy pipeline: Perception, Planning, and Control. The system processes video input from a monocular camera to perceive the environment, plan a safe driving path, and generate low-level vehicle control commands such as steering, throttle, and braking.
