@@ -4,6 +4,8 @@
 
 Nikhil (@nikhilreddy2005) maintains this repository and added the telemetry recorder, report and tests. Chaitanya (@chaitanya123456700) contributed the original Colab project and documentation.
 
+[Follow the four-frame walkthrough](WALKTHROUGH.md) or [view the expected JSON report](example-report.json).
+
 Run the included synthetic example with Python 3.9+ and no extra packages.
 
 ```sh

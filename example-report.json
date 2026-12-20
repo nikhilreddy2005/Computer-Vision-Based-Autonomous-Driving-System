@@ -1,0 +1,23 @@
+{
+  "frames": 4,
+  "frames_by_state": {
+    "DRIVE": 1,
+    "FOLLOW": 1,
+    "STOP": 2
+  },
+  "transitions": [
+    {
+      "frame": 1,
+      "before": "DRIVE",
+      "after": "FOLLOW"
+    },
+    {
+      "frame": 2,
+      "before": "FOLLOW",
+      "after": "STOP"
+    }
+  ],
+  "moving_stop_frames": 1,
+  "mean_absolute_speed_error_kph": 6.5,
+  "max_steering_step_deg": 4
+}
